@@ -18,37 +18,33 @@ problems, especially if [newInstanceWithoutConstructor()] is not supported.
 constructor that has no side effects. Classes with `final` constructors
 interfere with this strategy, and need special treatment.
 
-In order to instantiate a mock of a class with a `final` constructor, *Phony*
-(at the time of writing) will attempt the following methods, in this order:
+At the time of writing, *Phony* uses the following strategy when attempting to
+instantiate a mock of a class with a `final` constructor:
 
-- If PHP 5.6 or greater is available, [newInstanceWithoutConstructor()] is
-  always attempted.
-- If PHP 5.4 or greater is available, [newInstanceWithoutConstructor()] will
-  be attempted **only** if the mocked class is not [internal], and is not a
-  descendant of any [internal] class.
-- If [newInstanceWithoutConstructor()] fails, or cannot be used, a fake
-  serialization string is created, and instantiation is attempted via
-  [unserialize()].
-- If unserialization fails, and the mock to be created is a [partial mock] that
-  is not using [constructor bypass], the original constructor is called with the
-  passed arguments.
-- If all else fails, the original constructor is called with no arguments. If
-  the constructor has no required parameters, this may still succeed.
+1. When available, use of [newInstanceWithoutConstructor()] is attempted, if:
+    - The PHP version is 5.6 or greater; or
+    - The PHP runtime is HHVM; or
+    - The class being mocked is neither [internal], nor descended from any
+      [internal] class.
+2. Instantiation is attempted by unserializing a string that represents an empty
+   instance of the class.
+3. The original constructor is called, if:
+    - The mock is created via [partialMock()]; and
+    - [Constructor bypass] is not being used.
+4. Finally, the original constructor is called with no arguments. If the
+   constructor has no required parameters, this may still succeed.
 
 [internal]: http://php.net/reflectionclass.isinternal
 [newinstancewithoutconstructor()]: http://php.net/reflectionclass.newinstancewithoutconstructor
-[partial mock]: http://eloquent-software.com/phony/latest/#partial-mocks
-[unserialize()]: http://php.net/unserialize
 
 ## Problematic internal classes
 
 - [SimpleXMLElement] and [SimpleXMLIterator] can only be mocked via
-  [`partialMock()`] without [constructor bypass], in versions of PHP earlier
+  [partialMock()] without [constructor bypass], in versions of PHP earlier
   than 5.6. This is because of their `final` constructors.
 - Mocking [finfo] under HHVM causes warnings once the mock object is garbage
   collected.
 
-[`partialMock()`]: http://eloquent-software.com/phony/latest/#facade.partialMock
 [finfo]: http://php.net/finfo
 [simplexmlelement]: http://php.net/simplexmlelement
 [simplexmliterator]: http://php.net/simplexmliterator
@@ -77,3 +73,4 @@ Mocking of the following classes is not supported by *Phony*:
   user-land code)
 
 [constructor bypass]: http://eloquent-software.com/phony/latest/#calling-a-constructor-manually
+[partialMock()]: http://eloquent-software.com/phony/latest/#facade.partialMock

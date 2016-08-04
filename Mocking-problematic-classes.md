@@ -42,10 +42,12 @@ instantiate a mock of a class with a `final` constructor:
 - [SimpleXMLElement] and [SimpleXMLIterator] can only be mocked via
   [partialMock()] without [constructor bypass], in versions of PHP earlier
   than 5.6. This is because of their `final` constructors.
-- Mocking [finfo] under HHVM causes warnings once the mock object is garbage
-  collected.
+- [Phar], [PharData], and [PharFileInfo] *can* be mocked, but in versions of PHP
+  earlier than 7, their destructors cannot be mocked without causing segfaults.
 
-[finfo]: http://php.net/finfo
+[phar]: http://php.net/class.phar
+[phardata]: http://php.net/class.phardata
+[pharfileinfo]: http://php.net/class.pharfileinfo
 [simplexmlelement]: http://php.net/simplexmlelement
 [simplexmliterator]: http://php.net/simplexmliterator
 

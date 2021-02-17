@@ -23,7 +23,6 @@ instantiate a mock of a class with a `final` constructor:
 
 1. When available, use of [newInstanceWithoutConstructor()] is attempted, if:
     - The PHP version is 5.6 or greater; or
-    - The PHP runtime is HHVM; or
     - The class being mocked is neither [internal], nor descended from any
       [internal] class.
 2. Instantiation is attempted by unserializing a string that represents an empty
@@ -69,10 +68,7 @@ instantiate a mock of a class with a `final` constructor:
 Mocking of the following classes is not supported by *Phony*:
 
 - `__PHP_Incomplete_Class`
-- `Closure` (it's `final` under PHP, but not HHVM for some reason)
-- `HH\WaitHandle`, `HH\WaitableWaitHandle`, and `HH\ResumableWaitHandle` (they
-  seem to have custom instantiation prevention that cannot be bypassed in
-  user-land code)
+- `Closure` (it's `final`)
 
 [constructor bypass]: http://eloquent-software.com/phony/latest/#calling-a-constructor-manually
 [partialMock()]: http://eloquent-software.com/phony/latest/#facade.partialMock

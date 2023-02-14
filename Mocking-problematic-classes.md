@@ -9,12 +9,16 @@ question implements an interface, or extends another class that *can* be mocked,
 
 [proxy mocks]: http://eloquent-software.com/phony/latest/#proxy-mocks
 
+## Enumerations
+
+Enumerations are marked `final` internally. See the section on [Final classes]
+for options.
+
+[final classes]: #final-classes
+
 ## Unsupported classes
 
 Mocking of the following classes is not supported by *Phony*:
 
 - `__PHP_Incomplete_Class`
 - `Closure` (because it's `final`)
-
-[constructor bypass]: http://eloquent-software.com/phony/latest/#calling-a-constructor-manually
-[partialMock()]: http://eloquent-software.com/phony/latest/#facade.partialMock
